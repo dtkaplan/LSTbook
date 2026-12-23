@@ -28,3 +28,13 @@ test_that("Model annotations show up for all levels of a categorical variable ma
   expect_snapshot_file(suppressWarnings(gg_in_tmp_png(P)), "all-levels-x.png")
 })
 
+test_that("Model annotations for discrete x without color do not emit ggplot2 deprecation warnings", {
+  old_opt <- options(lifecycle_verbosity = "warning")
+  on.exit(options(old_opt), add = TRUE)
+
+  expect_no_warning({
+    P <- MPG |> point_plot(mpg_comb ~ drive, annot = "model")
+    ggplot2::ggplot_build(P)
+  }, class = "warning")
+})
+

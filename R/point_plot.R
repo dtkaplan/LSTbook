@@ -235,7 +235,7 @@ point_plot <- function(D, tilde, ..., seed=101,
           geom_linerange(data=mod_vals,
                         aes(x=.data[[vars[2]]],
                             ymin=.data$.lwr, ymax=.data$.upr),
-                        size = 4,
+                        linewidth = 4,
                         color="blue", alpha=model_ink)
       } else {
         Res <- Res +
